@@ -56,7 +56,7 @@
     ctx.globalCompositeOperation='source-over';
   }
   function resize(){canvas.style.transform='scale('+stage.clientWidth/1560+')'}new ResizeObserver(resize).observe(stage);resize();
-  function sync(seek=false){players.forEach((p,i)=>{if(!ready[i])return;try{if(index===i+1){if(seek){const target=clips[i].start+Math.min(time-ranges[i+1][0],clips[i].end-clips[i].start);pendingSeek[i]={target,wait:0};p.seekTo(target,true);}playing&&!interviewEnding?p.playVideo():p.pauseVideo()}else p.pauseVideo()}catch{}})}
+  function sync(seek=false){players.forEach((p,i)=>{if(!ready[i])return;try{if(index===i+1){if(seek){const target=clips[i].start+Math.min(time-ranges[i+1][0],clips[i].end-clips[i].start);pendingSeek[i]={target,wait:0};root.querySelector('[data-video="'+i+'"]').classList.remove('playing');p.seekTo(target,true);}playing&&!interviewEnding?p.playVideo():p.pauseVideo()}else p.pauseVideo()}catch{}})}
   function advance(dt){
     smokeTime+=dt;
     if(index!==1&&index!==2){time+=dt;return}
@@ -73,7 +73,7 @@
           pending.wait+=dt;
           if(pending.wait>10){failed[i]=true;ready[i]=false;pendingSeek[i]=null;return;}
           if(pending.wait<.18||Math.abs(sourceTime-pending.target)>.65||players[i].getPlayerState()!==1)return;
-          pendingSeek[i]=null;
+          pendingSeek[i]=null;root.querySelector('[data-video="'+i+'"]').classList.add('playing');
         }
         if(sourceTime>=clip.start-.1&&sourceTime<=clip.end+1){
           time=start+Math.max(0,Math.min(sourceTime-clip.start,speechDuration));
@@ -96,6 +96,10 @@
     const finale=root.querySelector('.revenue-finale');
     finale.classList.toggle('show',index===0&&time>=1.42);
     scenes[0].classList.toggle('revenue-resolve',index===0&&time>=1.42);
+    const bridge=index===0?Math.max(0,Math.min(1,(time-4.1)/.7)):0;
+    scenes[0].style.setProperty('--bridge-out',String(1-bridge));
+    scenes[1].classList.toggle('entering',bridge>0);
+    scenes[1].style.setProperty('--bridge-in',String(bridge));
     renderCaptionMotion();
     scenes.forEach((scene,i)=>{
       const clip=clips[i-1];
@@ -155,7 +159,7 @@
       ['B-5GnI8EyMA','jqXqxHOD6z4'].forEach((id,i)=>{
         const holder=root.querySelector('[data-video="'+i+'"]'),frame=document.createElement('iframe');
         frame.title='마라섬 점주 인터뷰 '+(i+1);frame.allow='autoplay; encrypted-media; picture-in-picture';frame.referrerPolicy='strict-origin-when-cross-origin';frame.src='https://www.youtube.com/embed/'+id+'?enablejsapi=1&playsinline=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&mute=1&cc_load_policy=0&start='+clips[i].start+'&origin='+encodeURIComponent(location.origin);holder.append(frame);
-        players[i]=new YT.Player(frame,{events:{onReady:e=>{ready[i]=true;hideAutoCaptions(e.target);sync(true)},onApiChange:e=>hideAutoCaptions(e.target),onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING){holder.classList.add('playing');hideAutoCaptions(e.target)}},onError:()=>{failed[i]=true;ready[i]=false;holder.classList.remove('playing')}}});
+        players[i]=new YT.Player(frame,{events:{onReady:e=>{ready[i]=true;hideAutoCaptions(e.target);sync(true)},onApiChange:e=>hideAutoCaptions(e.target),onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING){if(!pendingSeek[i]||Math.abs(e.target.getCurrentTime()-pendingSeek[i].target)<.65)holder.classList.add('playing');hideAutoCaptions(e.target)}},onError:()=>{failed[i]=true;ready[i]=false;holder.classList.remove('playing')}}});
       });
     };
     if(window.YT?.Player){init();return}window.onYouTubeIframeAPIReady=()=>{previous?.();init()};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s);

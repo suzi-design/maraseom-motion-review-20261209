@@ -167,3 +167,10 @@ a.layer.text{color:#fff!important;text-decoration:underline!important;text-decor
 .ticker-bottom>.ticker-track{animation-direction:reverse}
 @keyframes seamless-ticker{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.revenue-ticker>.ticker-track{animation:none}}
+
+/* 매출 마지막 0.7초에 인터뷰 스틸을 먼저 겹쳐 로딩 구간까지 연결 */
+.scene[data-index="0"].active{opacity:var(--bridge-out,1);transition:none}
+.scene[data-index="1"].entering{visibility:visible;opacity:var(--bridge-in,0);transition:none;pointer-events:none}
+.scene.entering .video{opacity:0!important}
+.scene.entering [data-layer="2044:1300"]{visibility:visible!important}
+.scene.entering .text{visibility:hidden}
