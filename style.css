@@ -88,3 +88,16 @@ a.layer.text{color:#fff!important;text-decoration:underline!important;text-decor
 [data-layer="2044:1304"] .quote-gold{color:#ffdf8e}
 .paused .revenue-ticker>div,.paused .revenue-finale strong{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.revenue-ticker>div,.revenue-finale.show strong{animation:none}.spoken-line{transform:none;transition:none}}
+
+/* 추가 검토: 로고와 메뉴 누끼, 플레이어 UI 크롭, 장면 호흡 */
+.revenue-ticker{background:#000;color:#fff;border-color:#ffffff26}
+.revenue-finale{justify-content:flex-start;padding-top:72px}
+.revenue-finale p{font-size:62px;margin-bottom:8px}
+.revenue-finale strong{font-size:144px;position:relative;z-index:2}
+.finale-logo{position:relative;z-index:2;width:370px;height:auto;margin-top:18px}
+.finale-soup{position:absolute;width:620px;height:620px;object-fit:contain;left:470px;bottom:-335px;transform:translateY(220px);opacity:0}
+.revenue-finale.show .finale-soup{animation:finale-menu-rise .68s .12s cubic-bezier(.16,.8,.25,1) both}
+@keyframes finale-menu-rise{from{opacity:0;transform:translateY(220px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+.paused .finale-soup{animation-play-state:paused!important}
+.video iframe{width:1585.778px;height:892px}
+@media(prefers-reduced-motion:reduce){.revenue-finale.show .finale-soup{animation:none;opacity:1;transform:none}}

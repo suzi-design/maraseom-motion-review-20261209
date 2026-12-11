@@ -3,7 +3,7 @@
   const root=document.querySelector('.maraseom-current'),stage=root.querySelector('.stage'),canvas=root.querySelector('.canvas');
   const scenes=[...root.querySelectorAll('.scene')],tabs=[...root.querySelectorAll('[data-select]')];
   const clips=[{start:0,end:3.35},{start:6,end:12.1}],outroDuration=.8;
-  const ranges=[[0,2.8],[2.8,6.95],[6.95,13.85],[13.85,16.85],[16.85,19.85],[19.85,23.85],[23.85,27.85]],totalDuration=27.85;
+  const ranges=[[0,2.8],[2.8,6.95],[6.95,13.85],[13.85,16.05],[16.05,18.25],[18.25,22.25],[22.25,26.25]],totalDuration=26.25;
   let interviewEnding=false,interviewWait=0;
   let time=0,index=-1,playing=false,last=0,raf=0,loop=null,sound=false,smokeTime=0;
   const players=[],ready=[],failed=[];
