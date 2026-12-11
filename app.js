@@ -3,7 +3,7 @@
   const root=document.querySelector('.maraseom-current'),stage=root.querySelector('.stage'),canvas=root.querySelector('.canvas');
   const scenes=[...root.querySelectorAll('.scene')],tabs=[...root.querySelectorAll('[data-select]')];
   const clips=[{start:0,end:3.35},{start:6,end:12.1}],outroDuration=.8;
-  const ranges=[[0,2.6],[2.6,6.75],[6.75,13.65],[13.65,15.85],[15.85,18.05],[18.05,22.05],[22.05,26.05]],totalDuration=26.05;
+  const ranges=[[0,2.6],[2.6,6.75],[6.75,13.65],[13.65,15.85],[15.85,18.05],[18.05,21.05],[21.05,26.05]],totalDuration=26.05;
   let interviewEnding=false,interviewWait=0;
   let renderedIndex=-1,outgoingIndex=-1,entryElapsed=0,entryDuration=.45;
   let time=0,index=-1,playing=false,last=0,raf=0,loop=null,sound=false,smokeTime=0;
@@ -119,8 +119,8 @@
       scene.style.setProperty('--exit-opacity',String(1-eased));
     });
     const end=time-ranges[6][0];
-    root.querySelectorAll('.end-keywords span').forEach((s,i)=>s.classList.toggle('show',index===6&&end>=i*.4&&end<(i+1)*.4));
-    root.querySelector('.end-lockup').classList.toggle('show',index===6&&end>=1.2);
+    root.querySelectorAll('.end-keywords span').forEach((s,i)=>s.classList.toggle('show',index===6&&end>=i*.6&&end<(i+1)*.6));
+    root.querySelector('.end-lockup').classList.toggle('show',index===6&&end>=1.8);
     drawSmoke();
   }
   function advanceEntry(dt){
