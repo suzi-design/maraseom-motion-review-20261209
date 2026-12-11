@@ -3,7 +3,7 @@
   const root=document.querySelector('.maraseom-current'),stage=root.querySelector('.stage'),canvas=root.querySelector('.canvas');
   const scenes=[...root.querySelectorAll('.scene')],tabs=[...root.querySelectorAll('[data-select]')];
   const clips=[{start:0,end:3.35},{start:6,end:12.1}],outroDuration=.8;
-  const ranges=[[0,2.8],[2.8,6.95],[6.95,13.85],[13.85,16.05],[16.05,18.25],[18.25,22.25],[22.25,26.25]],totalDuration=26.25;
+  const ranges=[[0,4.8],[4.8,8.95],[8.95,15.85],[15.85,18.05],[18.05,20.25],[20.25,24.25],[24.25,28.25]],totalDuration=28.25;
   let interviewEnding=false,interviewWait=0;
   let time=0,index=-1,playing=false,last=0,raf=0,loop=null,sound=false,smokeTime=0;
   const players=[],ready=[],failed=[],pendingSeek=[];
@@ -128,7 +128,7 @@
     if(index!==1&&index!==2)return;
     const sourceTime=clips[index-1].start+Math.min(time-ranges[index][0],clips[index-1].end-clips[index-1].start);
     const scene=scenes[index];
-    scene.querySelectorAll('.spoken-line').forEach(line=>line.classList.toggle('shown',sourceTime>=Number(line.dataset.at)));
+    scene.querySelectorAll('.spoken-line').forEach(line=>line.classList.toggle('shown',sourceTime>=Number(line.dataset.at)&&sourceTime<Number(line.dataset.until)));
     const beats=index===1?[1.0,1.47]:[8.05,8.72,9.4];
     const beat=beats.findLastIndex(at=>sourceTime>=at);
     if(beat>=0&&beat!==captionBeat){
@@ -139,9 +139,9 @@
           {filter:'brightness(1.65)',textShadow:'0 0 15px #ffe3a660',offset:.28},
           {filter:'brightness(1)',textShadow:'0 0 0 transparent'}
         ]:[
-          {transform:'translateY(7px) scale(.96)',filter:'brightness(1)'},
-          {transform:'translateY(-3px) scale(1.14)',filter:'brightness(1.42)',offset:.35},
-          {transform:'translateY(0) scale(1)',filter:'brightness(1)'}
+          {filter:'brightness(1)',color:'#fff'},
+          {filter:'brightness(1.2)',color:'#ffdf8e',offset:.35},
+          {filter:'brightness(1)',color:'#fff'}
         ];
         const a=line.animate(frames,{duration:index===1?360:470,easing:'cubic-bezier(.18,.8,.2,1)'});captionAnimations.push(a);
       }

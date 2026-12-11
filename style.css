@@ -121,3 +121,49 @@ a.layer.text{color:#fff!important;text-decoration:underline!important;text-decor
 [data-layer="I2044:1359;1:5520"]{top:185px!important}
 .steam{scale:.78;translate:0 -100px}
 [data-layer="I2044:1359;1:5520"]{top:224px!important;scale:.74!important}
+
+/* 넓은 화면에서도 콘텐츠가 과도하게 커지지 않는 미리보기 폭 */
+.maraseom-current{width:calc(100% - 64px);max-width:1440px;margin-inline:auto}
+.scene>.layer.text{scale:.78}
+.scene>.layer.text[style*="text-align:center"]{transform-origin:center center}
+.sales-seal{scale:.76}
+.end-keywords,.end-lockup{scale:.78}
+.revenue-ticker{font-size:23px;height:55px}
+.revenue-finale p{font-size:48px}
+.revenue-finale strong{font-size:112px}
+.finale-logo{width:290px}
+.finale-soup{width:500px;height:500px;left:530px;bottom:-225px}
+.scene>.art[style*="assets/dimsum.webp"],.scene>.art[style*="assets/rose.webp"],.scene>.art[style*="assets/soup.webp"]{scale:.66}
+[data-layer="I2044:1331;1:5528"]{left:643px!important}
+[data-layer="I2044:1342;1:5518"]{left:604px!important}
+/* 메뉴는 떨어뜨리지 않고 중앙에 겹쳐 모음 */
+[data-layer="I2044:1355;1:5528"]{left:235px!important;top:190px!important;scale:.68!important}
+[data-layer="I2044:1357;1:5518"]{left:735px!important;top:190px!important;scale:.68!important}
+[data-layer="I2044:1359;1:5520"]{left:471px!important;top:225px!important;scale:.68!important;z-index:1}
+.steam{scale:.66;translate:-70px -100px}
+/* 영상 중심은 선명하게 유지하고 네 가장자리만 넓게 페더링 */
+.scene .video,.scene [data-layer="2044:1300"],.scene [data-layer="2044:1315"]{scale:calc(.82 * var(--exit-scale,1));mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}
+@media(max-width:700px){.maraseom-current{width:100%}}
+/* 재생 영상 가장자리 뒤에 정지 사진이 겹쳐 보이지 않도록 숨김 */
+.scene:has(.video.playing) [data-layer="2044:1300"],.scene:has(.video.playing) [data-layer="2044:1315"]{visibility:hidden}
+
+/* 중앙 영상 + 실제 자막 형식 */
+.scene[data-index="1"] .video,.scene[data-index="2"] .video,[data-layer="2044:1300"],[data-layer="2044:1315"]{left:195px!important}
+[data-layer="2044:1301"],[data-layer="2044:1316"]{background:linear-gradient(0deg,#1c120e,transparent 25%,transparent 88%,#1c120e)!important}
+.scene[data-index="1"] [data-layer="2027:2119"],.scene[data-index="2"] [data-layer="2027:2121"]{left:390px!important;top:65px!important;width:780px!important;text-align:center!important;transform-origin:center center;scale:.78}
+.scene[data-index="1"] [data-layer="2027:2119"] span,.scene[data-index="2"] [data-layer="2027:2121"] span{font-size:26px!important}
+[data-layer="2044:1304"],[data-layer="2027:2111"]{left:180px!important;top:575px!important;width:1200px!important;height:100px!important;line-height:1.5!important;text-align:center!important;white-space:normal!important;scale:1!important;z-index:3}
+[data-layer="2044:1304"] .spoken-line,[data-layer="2027:2111"] .spoken-line{display:none;opacity:1;transform:none;white-space:normal;font-family:Pretendard,sans-serif!important;font-size:32px!important;font-weight:600!important;line-height:1.5!important;letter-spacing:0!important;color:#fff!important;background:rgba(0,0,0,.86);padding:12px 26px;box-decoration-break:clone;transform-origin:center}
+[data-layer="2044:1304"] .spoken-line.shown,[data-layer="2027:2111"] .spoken-line.shown{display:inline-block}
+.subtitle-money,.subtitle-money b{font:inherit!important;color:inherit}
+[data-layer="2044:1306"],[data-layer="2027:2113"]{display:none}
+.scene[data-index="1"] a.layer.text,.scene[data-index="2"] a.layer.text{top:705px!important}
+
+/* 동일한 두 묶음으로 빈 구간 없이 이어지는 Paperlogy 마키 */
+.revenue-ticker{font-family:Paperlogy,sans-serif;font-weight:700}
+.revenue-ticker>.ticker-track{display:flex;width:max-content;gap:0;animation:seamless-ticker 18s linear infinite}
+.ticker-group{display:flex;flex:none;align-items:center;gap:64px;padding-right:64px;min-width:1560px}
+.ticker-group span{flex:none;white-space:nowrap}
+.ticker-bottom>.ticker-track{animation-direction:reverse}
+@keyframes seamless-ticker{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.revenue-ticker>.ticker-track{animation:none}}
