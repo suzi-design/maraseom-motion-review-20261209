@@ -3,10 +3,11 @@
   const root=document.querySelector('.maraseom-current'),stage=root.querySelector('.stage'),canvas=root.querySelector('.canvas');
   const scenes=[...root.querySelectorAll('.scene')],tabs=[...root.querySelectorAll('[data-select]')];
   const clips=[{start:0,end:3.35},{start:6,end:12.1}],outroDuration=.8;
-  const ranges=[[0,4.8],[4.8,8.95],[8.95,15.85],[15.85,18.05],[18.05,20.25],[20.25,24.25],[24.25,28.25]],totalDuration=28.25;
+  const ranges=[[0,2.6],[2.6,6.75],[6.75,13.65],[13.65,15.85],[15.85,18.05],[18.05,22.05],[22.05,26.05]],totalDuration=26.05;
   let interviewEnding=false,interviewWait=0;
+  let renderedIndex=-1,outgoingIndex=-1,entryElapsed=0,entryDuration=.45;
   let time=0,index=-1,playing=false,last=0,raf=0,loop=null,sound=false,smokeTime=0;
-  const players=[],ready=[],failed=[],pendingSeek=[];
+  const players=[],ready=[],failed=[],pendingSeek=[],videoRevealed=[];
   let foodAnimations=[],captionAnimations=[],captionBeat=-1;
   function animateFood(sceneIndex){
     foodAnimations.forEach(a=>a.cancel());foodAnimations=[];
@@ -56,7 +57,7 @@
     ctx.globalCompositeOperation='source-over';
   }
   function resize(){canvas.style.transform='scale('+stage.clientWidth/1560+')'}new ResizeObserver(resize).observe(stage);resize();
-  function sync(seek=false){players.forEach((p,i)=>{if(!ready[i])return;try{if(index===i+1){if(seek){const target=clips[i].start+Math.min(time-ranges[i+1][0],clips[i].end-clips[i].start);pendingSeek[i]={target,wait:0};root.querySelector('[data-video="'+i+'"]').classList.remove('playing');p.seekTo(target,true);}playing&&!interviewEnding?p.playVideo():p.pauseVideo()}else p.pauseVideo()}catch{}})}
+  function sync(seek=false){players.forEach((p,i)=>{if(!ready[i])return;try{if(index===i+1){if(seek){const target=clips[i].start+Math.min(time-ranges[i+1][0],clips[i].end-clips[i].start);pendingSeek[i]={target,wait:0};videoRevealed[i]=false;root.querySelector('[data-video="'+i+'"]').classList.remove('playing');p.seekTo(target,true);}playing&&!interviewEnding?p.playVideo():p.pauseVideo()}else p.pauseVideo()}catch{}})}
   function advance(dt){
     smokeTime+=dt;
     if(index!==1&&index!==2){time+=dt;return}
@@ -72,8 +73,8 @@
         if(pending){
           pending.wait+=dt;
           if(pending.wait>10){failed[i]=true;ready[i]=false;pendingSeek[i]=null;return;}
-          if(pending.wait<.18||Math.abs(sourceTime-pending.target)>.65||players[i].getPlayerState()!==1)return;
-          pendingSeek[i]=null;root.querySelector('[data-video="'+i+'"]').classList.add('playing');
+          if(pending.wait<.18||sourceTime<pending.target+.08||Math.abs(sourceTime-pending.target)>.65||players[i].getPlayerState()!==1)return;
+          pendingSeek[i]=null;videoRevealed[i]=true;root.querySelector('[data-video="'+i+'"]').classList.add('playing');
         }
         if(sourceTime>=clip.start-.1&&sourceTime<=clip.end+1){
           time=start+Math.max(0,Math.min(sourceTime-clip.start,speechDuration));
@@ -89,17 +90,26 @@
   }
   function render(){
     const current=ranges.findIndex(r=>time>=r[0]&&time<r[1]);
-    if(current!==index){index=Math.max(0,current);interviewEnding=false;interviewWait=0;scenes.forEach((s,i)=>{s.classList.toggle('active',i===index);s.setAttribute('aria-hidden',String(i!==index));s.inert=i!==index});tabs.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===index)));sync(true);animateFood(index);resetCaptionMotion()}
+    if(current!==index){
+      index=Math.max(0,current);
+      outgoingIndex=renderedIndex>=0&&renderedIndex!==index?renderedIndex:-1;
+      renderedIndex=index;entryElapsed=0;entryDuration=index===1?.75:index===2?.55:.45;
+      interviewEnding=false;interviewWait=0;
+      scenes.forEach((s,i)=>{s.classList.toggle('active',i===index);s.classList.toggle('outgoing',i===outgoingIndex);s.classList.remove('entering');s.setAttribute('aria-hidden',String(i!==index));s.inert=i!==index});
+      tabs.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===index)));
+      sync(true);animateFood(index);resetCaptionMotion();
+    }
+    const entry=outgoingIndex<0?1:Math.min(1,entryElapsed/entryDuration);
+    const entryEase=entry*entry*(3-2*entry);
+    scenes[index].style.setProperty('--entry-opacity',String(entryEase));
+    if(entry>=1&&outgoingIndex>=0){scenes[outgoingIndex].classList.remove('outgoing');outgoingIndex=-1;}
     root.querySelector('.time').textContent='00:'+String(Math.floor(time)).padStart(2,'0')+' / 00:'+String(Math.ceil(totalDuration)).padStart(2,'0');
     tabs.forEach((b,i)=>b.style.setProperty('--progress',Math.max(0,Math.min(1,(time-ranges[i][0])/(ranges[i][1]-ranges[i][0])))));
     const counter=root.querySelector('[data-counter] span');if(counter)counter.textContent=Math.round(8868*(1-Math.pow(1-Math.min(1,time/.72),4))).toLocaleString('ko-KR');
     const finale=root.querySelector('.revenue-finale');
-    finale.classList.toggle('show',index===0&&time>=1.42);
-    scenes[0].classList.toggle('revenue-resolve',index===0&&time>=1.42);
-    const bridge=index===0?Math.max(0,Math.min(1,(time-4.1)/.7)):0;
-    scenes[0].style.setProperty('--bridge-out',String(1-bridge));
-    scenes[1].classList.toggle('entering',bridge>0);
-    scenes[1].style.setProperty('--bridge-in',String(bridge));
+    const showFinale=(index===0&&time>=1.42)||outgoingIndex===0;
+    finale.classList.toggle('show',showFinale);
+    scenes[0].classList.toggle('revenue-resolve',showFinale);
     renderCaptionMotion();
     scenes.forEach((scene,i)=>{
       const clip=clips[i-1];
@@ -113,7 +123,16 @@
     root.querySelector('.end-lockup').classList.toggle('show',index===6&&end>=1.2);
     drawSmoke();
   }
-  function tick(now){if(!playing)return;if(last){const dt=(now-last)/1000;advance(dt)}last=now;const end=loop===null?totalDuration:ranges[loop][1];if(time>=end){time=loop===null?time%totalDuration:ranges[loop][0]+(time-end);index=-1}render();raf=requestAnimationFrame(tick)}
+  function advanceEntry(dt){
+    if(outgoingIndex<0)return;
+    const i=index-1,isInterview=index===1||index===2;
+    if(isInterview&&location.protocol!=='file:'&&!failed[i]){
+      if(!videoRevealed[i])return;
+      try{if(!interviewEnding&&players[i].getPlayerState()!==1)return;}catch{return;}
+    }
+    entryElapsed+=dt;
+  }
+  function tick(now){if(!playing)return;if(last){const dt=(now-last)/1000;advance(dt);advanceEntry(dt)}last=now;const end=loop===null?totalDuration:ranges[loop][1];if(time>=end){time=loop===null?time%totalDuration:ranges[loop][0]+(time-end);index=-1}render();raf=requestAnimationFrame(tick)}
   function play(value){playing=value;foodAnimations.forEach(a=>value?a.play():a.pause());captionAnimations.forEach(a=>{if(a.playState!=='finished')value?a.play():a.pause()});last=0;root.classList.toggle('paused',!value);root.querySelector('#play').textContent=value?'일시정지':'재생';cancelAnimationFrame(raf);sync();if(value)raf=requestAnimationFrame(tick)}
   tabs.forEach((b,i)=>b.addEventListener('click',()=>{loop=i;time=ranges[i][0];index=-1;render();play(true)}));
   root.querySelector('#play').addEventListener('click',()=>play(!playing));root.querySelector('#all').addEventListener('click',()=>{loop=null;time=0;index=-1;render();play(true)});
@@ -143,9 +162,9 @@
           {filter:'brightness(1.65)',textShadow:'0 0 15px #ffe3a660',offset:.28},
           {filter:'brightness(1)',textShadow:'0 0 0 transparent'}
         ]:[
-          {filter:'brightness(1)',color:'#fff'},
-          {filter:'brightness(1.2)',color:'#ffdf8e',offset:.35},
-          {filter:'brightness(1)',color:'#fff'}
+          {filter:'brightness(1)',color:'#ffd362'},
+          {filter:'brightness(1.2)',color:'#fff1b5',offset:.35},
+          {filter:'brightness(1)',color:'#ffd362'}
         ];
         const a=line.animate(frames,{duration:index===1?360:470,easing:'cubic-bezier(.18,.8,.2,1)'});captionAnimations.push(a);
       }
@@ -159,7 +178,7 @@
       ['B-5GnI8EyMA','jqXqxHOD6z4'].forEach((id,i)=>{
         const holder=root.querySelector('[data-video="'+i+'"]'),frame=document.createElement('iframe');
         frame.title='마라섬 점주 인터뷰 '+(i+1);frame.allow='autoplay; encrypted-media; picture-in-picture';frame.referrerPolicy='strict-origin-when-cross-origin';frame.src='https://www.youtube.com/embed/'+id+'?enablejsapi=1&playsinline=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&rel=0&mute=1&cc_load_policy=0&start='+clips[i].start+'&origin='+encodeURIComponent(location.origin);holder.append(frame);
-        players[i]=new YT.Player(frame,{events:{onReady:e=>{ready[i]=true;hideAutoCaptions(e.target);sync(true)},onApiChange:e=>hideAutoCaptions(e.target),onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING){if(!pendingSeek[i]||Math.abs(e.target.getCurrentTime()-pendingSeek[i].target)<.65)holder.classList.add('playing');hideAutoCaptions(e.target)}},onError:()=>{failed[i]=true;ready[i]=false;holder.classList.remove('playing')}}});
+        players[i]=new YT.Player(frame,{events:{onReady:e=>{ready[i]=true;hideAutoCaptions(e.target);if(index===i+1)sync(true);else e.target.pauseVideo()},onApiChange:e=>hideAutoCaptions(e.target),onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING){hideAutoCaptions(e.target)}},onError:()=>{failed[i]=true;ready[i]=false;holder.classList.remove('playing')}}});
       });
     };
     if(window.YT?.Player){init();return}window.onYouTubeIframeAPIReady=()=>{previous?.();init()};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s);
