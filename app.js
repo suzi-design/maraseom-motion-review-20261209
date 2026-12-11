@@ -6,7 +6,7 @@
   const ranges=[[0,2.8],[2.8,6.95],[6.95,13.85],[13.85,16.05],[16.05,18.25],[18.25,22.25],[22.25,26.25]],totalDuration=26.25;
   let interviewEnding=false,interviewWait=0;
   let time=0,index=-1,playing=false,last=0,raf=0,loop=null,sound=false,smokeTime=0;
-  const players=[],ready=[],failed=[];
+  const players=[],ready=[],failed=[],pendingSeek=[];
   let foodAnimations=[],captionAnimations=[],captionBeat=-1;
   function animateFood(sceneIndex){
     foodAnimations.forEach(a=>a.cancel());foodAnimations=[];
@@ -56,7 +56,7 @@
     ctx.globalCompositeOperation='source-over';
   }
   function resize(){canvas.style.transform='scale('+stage.clientWidth/1560+')'}new ResizeObserver(resize).observe(stage);resize();
-  function sync(seek=false){players.forEach((p,i)=>{if(!ready[i])return;try{if(index===i+1){if(seek)p.seekTo(clips[i].start+Math.min(time-ranges[i+1][0],clips[i].end-clips[i].start),true);playing&&!interviewEnding?p.playVideo():p.pauseVideo()}else p.pauseVideo()}catch{}})}
+  function sync(seek=false){players.forEach((p,i)=>{if(!ready[i])return;try{if(index===i+1){if(seek){const target=clips[i].start+Math.min(time-ranges[i+1][0],clips[i].end-clips[i].start);pendingSeek[i]={target,wait:0};p.seekTo(target,true);}playing&&!interviewEnding?p.playVideo():p.pauseVideo()}else p.pauseVideo()}catch{}})}
   function advance(dt){
     smokeTime+=dt;
     if(index!==1&&index!==2){time+=dt;return}
@@ -66,6 +66,15 @@
     if(ready[i]&&!failed[i]){
       try{
         const sourceTime=players[i].getCurrentTime();
+        // seekTo is asynchronous: the player can briefly report the previous clip end.
+        // Keep the scene at its start until the requested position is playing.
+        const pending=pendingSeek[i];
+        if(pending){
+          pending.wait+=dt;
+          if(pending.wait>10){failed[i]=true;ready[i]=false;pendingSeek[i]=null;return;}
+          if(pending.wait<.18||Math.abs(sourceTime-pending.target)>.65||players[i].getPlayerState()!==1)return;
+          pendingSeek[i]=null;
+        }
         if(sourceTime>=clip.start-.1&&sourceTime<=clip.end+1){
           time=start+Math.max(0,Math.min(sourceTime-clip.start,speechDuration));
           if(sourceTime>=clip.end){interviewEnding=true;players[i].pauseVideo();time=start+speechDuration}

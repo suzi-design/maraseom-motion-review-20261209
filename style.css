@@ -101,3 +101,23 @@ a.layer.text{color:#fff!important;text-decoration:underline!important;text-decor
 .paused .finale-soup{animation-play-state:paused!important}
 .video iframe{width:1585.778px;height:892px}
 @media(prefers-reduced-motion:reduce){.revenue-finale.show .finale-soup{animation:none;opacity:1;transform:none}}
+
+/* 전체 전경 90%: 배경은 유지하고 카피·메뉴·도장에 여백 확보 */
+.scene>.layer.text{scale:.9;transform-origin:left center}
+.sales-seal{scale:.9}
+.scene>.art[style*="assets/dimsum.webp"],.scene>.art[style*="assets/rose.webp"],.scene>.art[style*="assets/soup.webp"],.steam{scale:.9;transform-origin:center center}
+.end-keywords,.end-lockup{scale:.9;transform-origin:center center}
+.revenue-ticker{font-size:26px;height:61px}
+.revenue-finale p{font-size:56px}
+.revenue-finale strong{font-size:130px}
+.finale-logo{width:333px}
+.finale-soup{width:558px;height:558px;left:501px;bottom:-300px}
+.scene .video,.scene [data-layer="2044:1300"],.scene [data-layer="2044:1315"]{scale:calc(.9 * var(--exit-scale,1));mask-image:linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent)}
+/* 음식 전체 형태가 보이도록 상단으로 재배치 */
+.scene>.art[style*="assets/dimsum.webp"],.scene>.art[style*="assets/rose.webp"],.scene>.art[style*="assets/soup.webp"]{scale:.78}
+[data-layer="I2044:1331;1:5528"]{top:-54px!important}
+[data-layer="I2044:1342;1:5518"]{top:-94px!important}
+[data-layer="I2044:1355;1:5528"],[data-layer="I2044:1357;1:5518"]{top:150px!important}
+[data-layer="I2044:1359;1:5520"]{top:185px!important}
+.steam{scale:.78;translate:0 -100px}
+[data-layer="I2044:1359;1:5520"]{top:224px!important;scale:.74!important}
