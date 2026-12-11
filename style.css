@@ -102,75 +102,73 @@ a.layer.text{color:#fff!important;text-decoration:underline!important;text-decor
 .video iframe{width:1585.778px;height:892px}
 @media(prefers-reduced-motion:reduce){.revenue-finale.show .finale-soup{animation:none;opacity:1;transform:none}}
 
-/* 전체 전경 90%: 배경은 유지하고 카피·메뉴·도장에 여백 확보 */
-.scene>.layer.text{scale:.9;transform-origin:left center}
-.sales-seal{scale:.9}
-.scene>.art[style*="assets/dimsum.webp"],.scene>.art[style*="assets/rose.webp"],.scene>.art[style*="assets/soup.webp"],.steam{scale:.9;transform-origin:center center}
-.end-keywords,.end-lockup{scale:.9;transform-origin:center center}
-.revenue-ticker{font-size:26px;height:61px}
-.revenue-finale p{font-size:56px}
-.revenue-finale strong{font-size:130px}
-.finale-logo{width:333px}
-.finale-soup{width:558px;height:558px;left:501px;bottom:-300px}
-.scene .video,.scene [data-layer="2044:1300"],.scene [data-layer="2044:1315"]{scale:calc(.9 * var(--exit-scale,1));mask-image:linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent)}
-/* 음식 전체 형태가 보이도록 상단으로 재배치 */
-.scene>.art[style*="assets/dimsum.webp"],.scene>.art[style*="assets/rose.webp"],.scene>.art[style*="assets/soup.webp"]{scale:.78}
-[data-layer="I2044:1331;1:5528"]{top:-54px!important}
-[data-layer="I2044:1342;1:5518"]{top:-94px!important}
-[data-layer="I2044:1355;1:5528"],[data-layer="I2044:1357;1:5518"]{top:150px!important}
-[data-layer="I2044:1359;1:5520"]{top:185px!important}
-.steam{scale:.78;translate:0 -100px}
-[data-layer="I2044:1359;1:5520"]{top:224px!important;scale:.74!important}
-
-/* 넓은 화면에서도 콘텐츠가 과도하게 커지지 않는 미리보기 폭 */
+/* 최종 레이아웃: 글자는 역할별 크기, 이미지에는 공통 안전 여백 */
 .maraseom-current{width:calc(100% - 64px);max-width:1440px;margin-inline:auto}
-.scene>.layer.text{scale:.78}
+.scene>.layer.text{scale:1;transform-origin:left center}
 .scene>.layer.text[style*="text-align:center"]{transform-origin:center center}
-.sales-seal{scale:.76}
-.end-keywords,.end-lockup{scale:.78}
-.revenue-ticker{font-size:23px;height:55px}
-.revenue-finale p{font-size:48px}
-.revenue-finale strong{font-size:112px}
-.finale-logo{width:290px}
-.finale-soup{width:500px;height:500px;left:530px;bottom:-225px}
-.scene>.art[style*="assets/dimsum.webp"],.scene>.art[style*="assets/rose.webp"],.scene>.art[style*="assets/soup.webp"]{scale:.66}
-[data-layer="I2044:1331;1:5528"]{left:643px!important}
-[data-layer="I2044:1342;1:5518"]{left:604px!important}
-/* 메뉴는 떨어뜨리지 않고 중앙에 겹쳐 모음 */
-[data-layer="I2044:1355;1:5528"]{left:235px!important;top:190px!important;scale:.68!important}
-[data-layer="I2044:1357;1:5518"]{left:735px!important;top:190px!important;scale:.68!important}
-[data-layer="I2044:1359;1:5520"]{left:471px!important;top:225px!important;scale:.68!important;z-index:1}
-.steam{scale:.66;translate:-70px -100px}
-/* 영상 중심은 선명하게 유지하고 네 가장자리만 넓게 페더링 */
-.scene .video,.scene [data-layer="2044:1300"],.scene [data-layer="2044:1315"]{scale:calc(.82 * var(--exit-scale,1));mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}
-@media(max-width:700px){.maraseom-current{width:100%}}
-/* 재생 영상 가장자리 뒤에 정지 사진이 겹쳐 보이지 않도록 숨김 */
-.scene:has(.video.playing) [data-layer="2044:1300"],.scene:has(.video.playing) [data-layer="2044:1315"]{visibility:hidden}
-
-/* 중앙 영상 + 실제 자막 형식 */
-.scene[data-index="1"] .video,.scene[data-index="2"] .video,[data-layer="2044:1300"],[data-layer="2044:1315"]{left:195px!important}
-[data-layer="2044:1301"],[data-layer="2044:1316"]{background:linear-gradient(0deg,#1c120e,transparent 25%,transparent 88%,#1c120e)!important}
-.scene[data-index="1"] [data-layer="2027:2119"],.scene[data-index="2"] [data-layer="2027:2121"]{left:390px!important;top:65px!important;width:780px!important;text-align:center!important;transform-origin:center center;scale:.78}
-.scene[data-index="1"] [data-layer="2027:2119"] span,.scene[data-index="2"] [data-layer="2027:2121"] span{font-size:26px!important}
-[data-layer="2044:1304"],[data-layer="2027:2111"]{left:180px!important;top:575px!important;width:1200px!important;height:100px!important;line-height:1.5!important;text-align:center!important;white-space:normal!important;scale:1!important;z-index:3}
-[data-layer="2044:1304"] .spoken-line,[data-layer="2027:2111"] .spoken-line{display:none;opacity:1;transform:none;white-space:normal;font-family:Pretendard,sans-serif!important;font-size:32px!important;font-weight:600!important;line-height:1.5!important;letter-spacing:0!important;color:#fff!important;background:rgba(0,0,0,.86);padding:12px 26px;box-decoration-break:clone;transform-origin:center}
-[data-layer="2044:1304"] .spoken-line.shown,[data-layer="2027:2111"] .spoken-line.shown{display:inline-block}
-.subtitle-money,.subtitle-money b{font:inherit!important;color:inherit}
-[data-layer="2044:1306"],[data-layer="2027:2113"]{display:none}
-.scene[data-index="1"] a.layer.text,.scene[data-index="2"] a.layer.text{top:705px!important}
-
-/* 동일한 두 묶음으로 빈 구간 없이 이어지는 Paperlogy 마키 */
-.revenue-ticker{font-family:Paperlogy,sans-serif;font-weight:700}
+/* 매출: 왼쪽 정렬선 140px / 도장은 오른쪽 이미지 안쪽 */
+[data-layer="2044:1289"]{top:218px!important;width:520px!important;line-height:38px!important}
+[data-layer="2044:1289"] span{font-size:28px!important;letter-spacing:0!important}
+[data-layer="2044:1291"]{top:270px!important;width:600px!important;line-height:70px!important}
+[data-layer="2044:1291"] span{font-size:52px!important;letter-spacing:-2px!important}
+[data-layer="2044:1292"]{top:354px!important;width:660px!important;height:180px!important;line-height:180px!important}
+[data-layer="2044:1292"] span:first-child{font-size:128px!important}
+[data-layer="2044:1292"] span:last-child{font-size:46px!important;margin-left:8px}
+.sales-seal{scale:.82}
+.revenue-ticker{font-family:Paperlogy,sans-serif;font-weight:700;font-size:26px;height:60px}
 .revenue-ticker>.ticker-track{display:flex;width:max-content;gap:0;animation:seamless-ticker 18s linear infinite}
 .ticker-group{display:flex;flex:none;align-items:center;gap:64px;padding-right:64px;min-width:1560px}
 .ticker-group span{flex:none;white-space:nowrap}
 .ticker-bottom>.ticker-track{animation-direction:reverse}
 @keyframes seamless-ticker{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.revenue-ticker>.ticker-track{animation:none}}
-
-/* 매출 마지막 0.7초에 인터뷰 스틸을 먼저 겹쳐 로딩 구간까지 연결 */
+.revenue-finale{padding-top:88px}
+.revenue-finale p{font-size:56px;line-height:1.25;margin-bottom:8px}
+.revenue-finale strong{font-size:128px;line-height:1.12}
+.finale-logo{width:320px;margin-top:24px}
+.finale-soup{width:500px;height:500px;left:530px;bottom:-210px}
+/* 메뉴 단독 장면: 같은 제목 크기, 행간, 설명 간격 */
+[data-layer="2027:2130"],[data-layer="2027:2135"]{left:140px!important;top:200px!important;width:520px!important;height:228px!important;line-height:76px!important}
+[data-layer="2027:2130"] span,[data-layer="2027:2135"] span{font-size:56px!important;letter-spacing:-2.2px!important}
+[data-layer="2027:2131"],[data-layer="2027:2136"]{left:140px!important;top:468px!important;width:440px!important;height:80px!important;line-height:40px!important}
+[data-layer="2027:2131"] span,[data-layer="2027:2136"] span{font-size:26px!important;letter-spacing:0!important;color:#e4cbb2!important}
+.scene>.art[style*="assets/dimsum.webp"],.scene>.art[style*="assets/rose.webp"],.scene>.art[style*="assets/soup.webp"]{scale:.66;transform-origin:center center}
+[data-layer="I2044:1331;1:5528"]{left:643px!important;top:-54px!important}
+[data-layer="I2044:1342;1:5518"]{left:604px!important;top:-94px!important}
+.steam{scale:.66;translate:-70px -100px;transform-origin:center center}
+/* 라인업: 제목 중심축 780px / 겹친 메뉴는 제목 아래 40px 확보 */
+[data-layer="2027:2124"]{left:330px!important;top:76px!important;width:900px!important;text-align:center!important;line-height:40px!important}
+[data-layer="2027:2124"] span{font-size:28px!important;letter-spacing:0!important}
+[data-layer="2027:2125"]{left:300px!important;top:143px!important;width:960px!important;height:144px!important;line-height:72px!important}
+[data-layer="2027:2125"] span{font-size:54px!important;letter-spacing:-2px!important}
+[data-layer="I2044:1355;1:5528"]{left:255px!important;top:246px!important;scale:.62!important}
+[data-layer="I2044:1357;1:5518"]{left:715px!important;top:246px!important;scale:.62!important}
+[data-layer="I2044:1359;1:5520"]{left:471px!important;top:250px!important;scale:.64!important;z-index:1}
+/* 인터뷰: 고정 중앙 영상, 네 방향 페더링, 한 구절씩 바뀌는 자막 */
+.scene .video,.scene [data-layer="2044:1300"],.scene [data-layer="2044:1315"]{left:195px!important;scale:calc(.86 * var(--exit-scale,1));mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect;-webkit-mask-composite:source-in}
+[data-video="1"] iframe{top:54%}
+.scene:has(.video.playing) [data-layer="2044:1300"],.scene:has(.video.playing) [data-layer="2044:1315"]{visibility:hidden}
+[data-layer="2044:1301"],[data-layer="2044:1316"]{background:linear-gradient(0deg,#1c120e,transparent 24%,transparent 90%,#1c120e)!important}
+[data-layer="2027:2119"],[data-layer="2027:2121"]{left:330px!important;top:65px!important;width:900px!important;text-align:center!important;line-height:40px!important}
+[data-layer="2027:2119"] span,[data-layer="2027:2121"] span{font-size:28px!important;letter-spacing:0!important}
+[data-layer="2044:1304"],[data-layer="2027:2111"]{left:180px!important;top:580px!important;width:1200px!important;height:100px!important;line-height:1.5!important;text-align:center!important;white-space:normal!important;z-index:3}
+[data-layer="2044:1304"] .spoken-line,[data-layer="2027:2111"] .spoken-line{display:none;opacity:1;transform:none;white-space:normal;font-family:Pretendard,sans-serif!important;font-size:36px!important;font-weight:600!important;line-height:1.5!important;letter-spacing:0!important;color:#fff!important;background:rgba(0,0,0,.86);padding:12px 26px;box-decoration-break:clone;transform-origin:center}
+[data-layer="2044:1304"] .spoken-line.shown,[data-layer="2027:2111"] .spoken-line.shown{display:inline-block}
+.subtitle-money,.subtitle-money b{font:inherit!important;color:inherit}
+[data-layer="2044:1306"],[data-layer="2027:2113"]{display:none}
+.scene[data-index="1"] a.layer.text,.scene[data-index="2"] a.layer.text{left:1190px!important;top:690px!important;width:230px!important;text-align:right!important;line-height:34px!important}
+.scene[data-index="1"] a.layer.text span,.scene[data-index="2"] a.layer.text span{font-size:24px!important}
+/* 엔딩: 로고를 중심으로 위·아래 문구 간격 통일 */
+.end-keywords,.end-lockup{scale:1}
+.end-keywords span{font-size:72px}
+.end-prefix{left:330px;width:900px;top:215px;font-size:38px;line-height:1.4}
+.end-lockup [data-layer="2044:1372"]{left:505px!important;top:305px!important;width:550px!important;height:179.4px!important}
+.logo-shine{left:505px;top:305px;width:550px;height:179.4px}
+.end-tagline{left:330px;width:900px;top:530px;font-size:26px;line-height:1.5}
+/* 매출 마지막 0.7초에 인터뷰 스틸을 겹쳐 재생 준비 구간 연결 */
 .scene[data-index="0"].active{opacity:var(--bridge-out,1);transition:none}
 .scene[data-index="1"].entering{visibility:visible;opacity:var(--bridge-in,0);transition:none;pointer-events:none}
 .scene.entering .video{opacity:0!important}
 .scene.entering [data-layer="2044:1300"]{visibility:visible!important}
 .scene.entering .text{visibility:hidden}
+@media(max-width:700px){.maraseom-current{width:100%}}
+@media(prefers-reduced-motion:reduce){.revenue-ticker>.ticker-track{animation:none}}
