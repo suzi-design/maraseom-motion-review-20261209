@@ -201,3 +201,15 @@ a.layer.text{color:#fff!important;text-decoration:underline!important;text-decor
 @keyframes rank-glint{0%{opacity:0;transform:scale(0) rotate(12deg)}35%{opacity:1;transform:scale(1.12) rotate(18deg)}65%{opacity:.8;transform:scale(.92) rotate(24deg)}100%{opacity:0;transform:scale(.3) rotate(30deg)}}
 .paused .verdict-sheen,.paused .rank-flare{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.revenue-finale.show .verdict-sheen,.revenue-finale.show .rank-flare{animation:none;opacity:0}}
+
+/* 2026-12-14: 고정 강조 카피와 발화 자막의 위계 분리 */
+.scene[data-index="1"] .video,.scene[data-index="2"] .video,
+.scene [data-layer="2044:1300"],.scene [data-layer="2044:1315"]{left:430px!important}
+[data-layer="2044:1301"],[data-layer="2044:1316"]{background:linear-gradient(90deg,#1c120e 0%,#1c120ef2 22%,#1c120e99 36%,transparent 55%),linear-gradient(0deg,#1c120e,transparent 24%,transparent 90%,#1c120e)!important}
+[data-layer="2027:2119"],[data-layer="2027:2121"]{left:180px!important;top:108px!important;width:500px!important;text-align:left!important}
+.interview-quote{position:absolute;z-index:3;left:180px;top:195px;width:520px;font-family:'Cafe24 ClassicType',serif;font-size:54px;line-height:1.4;letter-spacing:-2.5px;color:#f7f2e9;pointer-events:none}
+.interview-quote .quote-number{display:inline-block;transform-origin:left center;font:inherit;font-size:64px;line-height:1.35;font-weight:400;color:#ffdf8e;white-space:nowrap}
+.interview-quote .quote-number b{font:inherit;color:inherit}
+[data-layer="2044:1304"],[data-layer="2027:2111"]{left:220px!important;top:650px!important;width:1120px!important;height:40px!important;line-height:32px!important;text-align:center!important}
+[data-layer="2044:1304"] .spoken-line,[data-layer="2027:2111"] .spoken-line{font-family:Pretendard,sans-serif!important;font-size:24px!important;font-weight:400!important;line-height:32px!important;letter-spacing:-.3px!important;color:#fff7e5cc!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important;text-shadow:0 1px 4px #0006;box-decoration-break:slice}
+.scene.outgoing .interview-quote{visibility:hidden}

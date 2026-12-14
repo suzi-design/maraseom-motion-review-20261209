@@ -158,18 +158,18 @@
       captionBeat=beat;const line=scene.querySelector('[data-money]');line.dataset.beat=String(beat+1);
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
         const frames=index===1?[
-          {filter:'brightness(1)',textShadow:'0 0 0 transparent'},
-          {filter:'brightness(1.65)',textShadow:'0 0 15px #ffe3a660',offset:.28},
-          {filter:'brightness(1)',textShadow:'0 0 0 transparent'}
+          {transform:'scale(1)',filter:'brightness(1)',textShadow:'0 0 0 transparent'},
+          {transform:'scale(1.055)',filter:'brightness(1.45)',textShadow:'0 0 15px #ffe3a650',offset:.28},
+          {transform:'scale(1)',filter:'brightness(1)',textShadow:'0 0 0 transparent'}
         ]:[
-          {filter:'brightness(1)',color:'#ffd362'},
-          {filter:'brightness(1.2)',color:'#fff1b5',offset:.35},
-          {filter:'brightness(1)',color:'#ffd362'}
+          {transform:'translateY(0) scale(1)',filter:'brightness(1)'},
+          {transform:'translateY(-3px) scale(1.065)',filter:'brightness(1.35)',offset:.35},
+          {transform:'translateY(0) scale(1)',filter:'brightness(1)'}
         ];
         const a=line.animate(frames,{duration:index===1?360:470,easing:'cubic-bezier(.18,.8,.2,1)'});captionAnimations.push(a);
       }
     }
-    if(index===2){const word=scene.querySelector('[data-money] b');word.textContent=sourceTime>=9.85?'천만원씩':sourceTime>=8.05?'천만원!':'천만원씩'}
+
   }
   function setupVideo(){
     if(location.protocol==='file:')return;
